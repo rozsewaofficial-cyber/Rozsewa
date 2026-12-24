@@ -31,6 +31,12 @@ const connectDB = async () => {
         } catch (migErr) {
             console.error(`[Auto-Migration] Warning: Could not initialize provider fields: ${migErr.message}`);
         }
+
+        try {
+            await require('../utils/repairIndexes').repairSparseIndexes();
+        } catch (indexErr) {
+            console.error(`[Indexes] Could not bring an index up to date: ${indexErr.message}`);
+        }
     } catch (error) {
         console.error(`Error: ${error.message}`);
         process.exit(1);
